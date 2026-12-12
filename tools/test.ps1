@@ -28,8 +28,10 @@ $folderName = 'novel-workspace-' + [guid]::NewGuid().ToString('N')
 $work = (New-Item -ItemType Directory -Path (Join-Path $tempRoot $folderName)).FullName
 try {
     $blank = Join-Path $work '新书'
-    $null = Test-Command $create @('-Destination', $blank, '-ProjectCode', 'first')
+    $null = Test-Command $create @('-Destination', $blank, '-ProjectCode', 'first', '-Mode', 'Fast', '-Profile', 'progression')
     $manifest = Join-Path $blank 'first-project.json'
+    $blankConfig = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json
+    if ($blankConfig.craft.mode -ne 'Fast' -or $blankConfig.craft.profile -ne 'progression') { throw '新书未保存指定模式和题材。' }
     $blankResult = Test-Command $validate @('-ManifestPath', $manifest, '-Json') 1 | ConvertFrom-Json
     if (-not $blankResult.SchemaPassed -or $blankResult.ReadyForWriting -or $blankResult.Issues.Code -notcontains 'EMPTY_HORIZON') {
         throw '空白项目不应冒充可写章节。'
@@ -61,6 +63,7 @@ try {
     }
     Write-Host 'PASS 六技能独立部署、自动发现、三道门禁与未审核拒发'
 
+    & (Join-Path $PSScriptRoot 'test-v2.ps1') -Work $work -Demo $demo -ContextPath $context
     $data = Get-Content -LiteralPath $config -Raw | ConvertFrom-Json
     $data.planning.draftedThrough = 1
     $data | ConvertTo-Json -Depth 50 | Set-Content -LiteralPath $config

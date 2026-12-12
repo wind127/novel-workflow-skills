@@ -1,6 +1,6 @@
 ---
 name: novel-chapter-pipeline
-description: 编排中文小说的完整写章、续写、重写、批量创作、中断恢复和本地导出。依项目配置串联候选稿、剧情审核、可选文风修订、终审、门禁与事实同步。只需一个阶段时使用对应技能。
+description: 编排中文长篇小说写章、续写、批量、恢复和本地导出。支持 Fast、Pro、Master 三档，按题材跟踪跨章期待、组织候选盲选、正式审核、门禁和版本绑定。
 ---
 
 # Novel Chapter Pipeline
@@ -18,7 +18,17 @@ description: 编排中文小说的完整写章、续写、重写、批量创作�
 3. 有工作稿时先核对 Context；新章节先由 Generator 写出候选稿，再首次创建 Context。没有正文文件时不要创建空稿骗过校验。
 4. Canon 与已发布事实冲突时停止正文流程，转 `novel-bible` 建立 migration。
 
-## 2. 默认快速路径
+## 2. 先选本章的写法
+
+写章前读 [模式、匿名评选与阅读记录](references/quality-modes.md)。有 manifest 时从本技能目录运行 `pwsh ./scripts/get-writing-brief.ps1 -ConfigPath <manifest> -Chapter <数字章号> -Json`，本次指定可加 `-Mode` 或 `-Profile`。任务单只提供材料，禁止把预估余味或作者偏好当作已发生事实。拿到最近记录后回查命中的正文，确定本章接住哪个期待、哪个人先行动、哪个瞬间值得多给篇幅。
+
+- Fast：直写一版。Pro（默认）：关键片段两种演法，选一写全。Master：同契约三版全文，调用 `scripts/new-blind-read.ps1`，先匿名初读，再核对事实并选出唯一底稿。只在预算允许且作者指定时执行三版。
+- 写作前只在规划还未定时才比较不同情节；已交付的场景契约不因模式变化失效。流水线明确传递实际档位、读者期待和题材问题，不把淘汰稿、审美候选或整本历史塞进生成上下文。
+- 单阶段任务走对应技能，不为做全流程而擅自扩写。缺少独立读者时明确标为自审，不能称盲评胜出。
+
+检查任务单的 `messages` 时，分清谁看见、谁还没听说。若两人已经有过自然接触，复核暂未传话的依据。每次连续读完一批，试着提前一章交出最迟的那条消息。若故事因此更有张力，优先修改消息到达的时机。不能挪动的情节先退回规划，不暗改已确认事实。题材复查问题见 `revision`，只在与本章有关时使用。
+
+### 正式路径
 
 ```text
 novel-generator
@@ -50,7 +60,7 @@ novel-generator
 
 ### 候选稿
 
-Generator 写完整场景。首次落稿后，按 manifest 的 `paths.body` 与 `paths.workflow` 绑定正文和 Context：
+Generator 写完整场景。没有外部样本也要在 Pro / Master 的候选稿中按项目声口复读关键段。Master 的未选稿在 workflow 下隔离，通过初读也不等于正式剧情审核。只将选中稿交回 Generator 写入工作稿，不覆盖未获准替换的版本。首次落稿后，按 manifest 的 `paths.body` 与 `paths.workflow` 绑定正文和 Context：
 
 ```powershell
 pwsh <本技能目录>/scripts/sync-context-binding.ps1 -ChapterPath <工作稿> -ContextPath <本章Context> -ConfigPath <项目manifest> -CreateIfMissing
@@ -60,7 +70,7 @@ pwsh <本技能目录>/scripts/sync-context-binding.ps1 -ChapterPath <工作稿>
 
 ### 剧情审核
 
-Review 检查因果、选择、连续性、力量边界与伏笔。通过后建立 Fact Lock，并设置 `review-optimizer=passed`；目标或因果不成立退回 Generator，设定或细纲错误退回 Bible。
+先记录正文自己传达的体验，再对照契约。Review 检查因果、选择、连续性、力量边界与伏笔。通过后建立 Fact Lock，并设置 `review-optimizer=passed`；目标或因果不成立退回 Generator，设定或细纲错误退回 Bible。
 
 ### 表达定稿
 
@@ -73,6 +83,8 @@ Style 完成且 Fact Lock 无漂移时设置 `style-transfer=done`。任何表�
 ### 最终终审
 
 Final 只修明确文字问题；Fact Lock 无漂移且硬问题清零后设置 `final-review=passed`。发现结构问题退回 Review，持续文风问题退回 Style。
+
+Style 或 Final 改了正文后必须重新绑定；实际被重置的阶段均须在最新稿复核。仅文字变化可对照差异和上下文确认原事实锁，不重复整章改写。结构有变则重新审剧情。不得跳过脚本失效项或为追求发表自动复原状态。
 
 ### 最终门禁
 
@@ -103,6 +115,7 @@ pwsh <本技能目录>/scripts/publish-chapter.ps1 `
 ## 6. 返工与失效
 
 - 每章最多一次完整结构返工、一次完整风格迁移。
+- 预选多稿不是结构返工。每次修改只解决能定位的问题；收益不明就保留原稿。达到上限时报告遗留问题，不自动循环。
 - 后续只修已确认的局部问题。
 - 下游不替上游改事实。
 - Canon、契约、正文或 Fact Lock 变化时，严格按协同契约使受影响阶段失效，不沿用旧 `passed`。
@@ -115,3 +128,4 @@ pwsh <本技能目录>/scripts/publish-chapter.ps1 `
 - 表达定稿未改变事实。
 - 硬门禁通过，learnings 只增量同步已发生事实。
 - 绑定无漂移，发布稿已输出或用户明确不发布。
+- 正式采用后按授权把兑现、仍待回收的期待及情绪变化写入本书阅读记录。未采用的试写只记在对应工作记录；不得自动扩展或批准个人审美偏好。

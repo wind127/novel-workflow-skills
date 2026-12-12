@@ -1,8 +1,20 @@
-# Novel Workflow Skills · 中文长篇小说创作工具箱
+# Novel Workflow Skills 2.0 · 中文长篇小说创作工具箱
 
 用六个协作的 Agent Skills 写长篇小说。作者决定故事走向，Agent 负责规划、起草和分阶段审稿，PowerShell 脚本检查文件、字数、状态和版本。**脚本不会调用模型，也不会把书稿发到网文平台。**
 
-例如，第一章里值夜人攥着钟舌，第二声钟却从河心传来。审稿时要分清：她听见了钟声，**并不知道是谁敲的**。前者可以成为后续章节的事实，后者仍是伏笔。打开 [第一章《第二声钟》](examples/harbor/drafts/第1章_第二声钟.md)，对照它的[场景契约](examples/harbor/control/contracts/CH-0001.json)和[硬设定](examples/harbor/control/canon.json)即可看到区别。
+**先读小说，再看流程。** 下载后用浏览器打开 [《第二声钟》四稿试读](benchmarks/read.html)。四份稿子来自同一份[场景契约](examples/harbor/control/contracts/CH-0001.json)，分别把注意力放在不同的瞬间。先挑出最想追读的一版，再揭晓写法。换题材可读 [《借一只耳朵》](benchmarks/progression/第1章_借一只耳朵.md)：窑工第一次凭自己的本事，叫师兄改了主意。
+
+## 选档位，别给每章同样的预算
+
+| 模式 | 实际写什么 | 适合 |
+|---|---|---|
+| Fast | 一份整稿，做首读和事实检查 | 过渡章、已有清楚写法的日常场景 |
+| Pro · 默认 | 同一处关键场面试写两种演法，胜出的一版写全章，再检查最弱处 | 常规连载 |
+| Master | 三份完整候选，匿名初读，多视角审查，最后只保留一个正式工作稿 | 开篇、转折、卷末高潮 |
+
+新书可用 `-Profile general`（通用）、`progression`（成长、经营、竞技）、`mystery`（悬疑）、`relationship`（关系）。档位不影响审批要求。没有参考样本也做原创声音复读，不要求模仿其他作者。
+
+从 [2.0 使用与旧书升级](docs/v2.md) 开始，或直接看[实测报告](benchmarks/study-2.0.md)。同题独立创作的 12 组稿件中，初版 Pro 有 9 组在两种展示顺序下都获模型评读者选择，3 组意见分歧。没有真人投票。报告列出这轮发现的缺陷、修订和新题复测，详见[匿名评读方法](benchmarks/README.md)。
 
 ## 先跑一次
 
@@ -33,7 +45,7 @@ pwsh -NoProfile -File ./tools/new-workspace.ps1 -Destination ../harbor-demo -Exa
 ### 从空白新书开始
 
 ```powershell
-pwsh -NoProfile -File ./tools/new-workspace.ps1 -Destination ../my-book -ProjectCode mist
+pwsh -NoProfile -File ./tools/new-workspace.ps1 -Destination ../my-book -ProjectCode mist -Mode Pro -Profile mystery
 ```
 
 目标目录必须不存在。项目码以英文字母开头，可含数字、下划线和短横线，最长 40 个字符。书名和正文可以用中文。新书只有基础文件，没有示例人物、剧情或审批记录。首次检查出现 `EMPTY_HORIZON` 是正常的，表示还没有首章计划。
@@ -48,7 +60,8 @@ pwsh -NoProfile -File ./tools/new-workspace.ps1 -Destination ../my-book -Project
 ```
 
 ```text
-用 $novel-chapter-pipeline 写第一章。按契约起草，审核人物选择与代价，
+用 $novel-chapter-pipeline 按 Pro 写第一章。让主人公第一次意识到遗忘的瞬间有两种演法，
+一种从顾客的误会切入，一种从他自己试图掩饰切入，选更有力的一种写全。审核人物选择与代价，
 没有外部风格样本就跳过文风迁移。跑完终审和门禁后停下，等我决定是否导出。
 ```
 

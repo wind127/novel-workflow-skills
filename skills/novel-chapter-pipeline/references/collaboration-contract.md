@@ -38,6 +38,8 @@ Canon 与已发布事实冲突时，不得由正文阶段自行裁决；转 `nov
 | `novel-final-review` | 明确文字修复、Final Review Handoff | 结构重写、完整文风迁移、learnings、发布稿 |
 | `novel-chapter-pipeline` | Context、绑定、门禁结果、Learnings Diff、发布稿 | 代替阶段技能重写正文或静默修改上游事实 |
 
+模式与评选见 [阅读体验与选择](quality-modes.md)。Master 的三份候选和初读记录不参与正式状态机。Pipeline 负责隔离与选择，Generator 只落一份选中正文，Review 在绑定后核实事实。正式采用才按授权更新阅读记录；偏好不得自动转正。
+
 ## 4. 唯一状态词
 
 | 阶段 | 允许状态 |
@@ -65,7 +67,7 @@ Handoff 只放 Context 或独立审核结果，不得进入章节正文。
 
 - Canon 或章节契约变化：刷新绑定，并让 `generator` 及其下游重新确认。
 - 正文事实或事件变化：`review-optimizer` 及其下游失效。
-- 仅表达变化且 Fact Lock 不变：保留 Review，通过后让 `final-review`、门禁、同步和发布失效。
+- 仅表达变化且 Fact Lock 不变：可保留旧评语作为证据。重新绑定后仍要针对新版确认所有失效阶段，包括脚本重置的 Review；不得照抄旧通过状态。
 - Final Review 若意外改变 Fact Lock：撤销该改动并退回 Review；不得把它当作终审通过。
 - 任一正文、Canon 或 Contract 哈希漂移：Publication 立即 `blocked`，按 manifest 的必需阶段重新审核。
 - Learnings 条目无法追溯到绑定定稿：`learnings-sync=blocked`，不得发布。

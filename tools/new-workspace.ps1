@@ -7,7 +7,11 @@ param(
     [ValidatePattern('^[a-zA-Z][a-zA-Z0-9_-]{0,39}$')]
     [string]$ProjectCode,
     [Parameter(Mandatory, ParameterSetName = 'Example')]
-    [switch]$Example
+    [switch]$Example,
+    [ValidateSet('Fast','Pro','Master')]
+    [string]$Mode = 'Pro',
+    [ValidateSet('general','progression','mystery','relationship')]
+    [string]$Profile
 )
 
 $ErrorActionPreference = 'Stop'
@@ -31,6 +35,9 @@ function Write-ProjectJson {
 }
 
 $manifest = Read-Template 'harbor-project.json'
+$manifest.craft.mode = $Mode
+if ($Profile) { $manifest.craft.profile = $Profile }
+elseif (-not $Example) { $manifest.craft.profile = 'general' }
 $paths = $manifest.paths
 $skills = @('novel-bible', 'novel-chapter-pipeline', 'novel-generator', 'novel-review-optimizer', 'novel-style-transfer', 'novel-final-review')
 $null = New-Item -ItemType Directory -Path $workspace
@@ -72,6 +79,12 @@ else {
         Set-Content -LiteralPath (Join-Path $workspace $module.path) -Value "# $($module.name)" -Encoding utf8NoBOM
     }
 }
+Write-ProjectJson $manifest.craft.ledger ([ordered]@{
+    projectCode = $manifest.projectCode
+    events = @()
+    beats = @()
+    preferences = @()
+})
 $configName = $manifest.projectCode + '-project.json'
 Write-ProjectJson $configName $manifest
 $config = Join-Path $workspace $configName

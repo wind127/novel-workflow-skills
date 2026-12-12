@@ -10,6 +10,9 @@
 Thumbs.db
 /workspaces/
 /output/
+/study/
+/trials/
+/blind-read/
 /examples/harbor/workflow/*
 !/examples/harbor/workflow/.gitkeep
 /examples/harbor/published/*

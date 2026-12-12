@@ -314,6 +314,14 @@ try {
     Set-TestFile -Path $modernChapter -Content $modernContent
     $passed += '发布拒绝契约版本/标题/H1/元数据错绑'
 
+    Set-TestFile -Path $modernChapter -Content ($modernContent + "`n## Reading Experience`n- 读者记录不可混入正文")
+    Set-TestContext
+    $readingRejected = Assert-JsonExit (Invoke-TestPublish) 1 '评读记录不得发布'
+    Assert-True ($readingRejected.Error -match '元数据') '评读记录应被识别为元数据'
+    Set-TestFile -Path $modernChapter -Content $modernContent
+    Set-TestContext
+    $passed += '隔离阅读体验记录'
+
     $outsideDir = Join-Path $testRoot 'outside'
     New-Item -ItemType Directory -Path $outsideDir | Out-Null
     $outsideChapter = Join-Path $outsideDir '第1章_现代段.md'

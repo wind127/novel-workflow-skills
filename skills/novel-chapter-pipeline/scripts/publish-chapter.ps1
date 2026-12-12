@@ -246,7 +246,7 @@ if ($h1ChapterTitle -ne $fileChapterTitle -or $contractTitle -ne $fileChapterTit
 $metadataPatterns = @(
     '> \*\*(本章概要|本章爽点|情绪曲线|涉及角色|涉及地点|章末钩子|下章预告)\*\*',
     '(?m)^#\s*审核结论',
-    '(?m)^##\s*(Read Index|Fact Lock|Stage Status|Stage Handoffs|Script Gate Results|Learnings Diff|Publication)',
+    '(?m)^##\s*(Reading Experience|Read Index|Fact Lock|Stage Status|Stage Handoffs|Script Gate Results|Learnings Diff|Publication)',
     'Workflow Context', '事实锁：', '脚本结果', 'learnings diff'
 )
 $metadataHits = @($metadataPatterns | Where-Object { $content -match $_ })

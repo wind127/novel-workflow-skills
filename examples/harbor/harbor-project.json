@@ -1,6 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "projectCode": "harbor",
+  "craft": {
+    "mode": "Pro",
+    "profile": "mystery",
+    "ledger": "control/reading.json"
+  },
   "authority": {
     "precedence": [
       "user-current-instruction",
