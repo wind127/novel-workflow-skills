@@ -1,0 +1,4 @@
+interface:
+  display_name: "小说章节完整流水线"
+  short_description: "统一编排六个小说技能，从可写契约、候选稿和审核到同步与发布。"
+  default_prompt: "使用 $novel-chapter-pipeline 按六技能协同契约完成这一章的生成、审核、同步与发布。"

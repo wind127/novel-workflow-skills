@@ -1,0 +1,4 @@
+interface:
+  display_name: "小说章节候选稿生成"
+  short_description: "依据近端细纲与项目事实生成因果完整、连续性安全的小说候选章。"
+  default_prompt: "使用 $novel-generator 根据本章场景契约和项目事实写出完整候选稿。"

@@ -1,2 +1,81 @@
-# novel-workflow-skills
-中文长篇小说创作工具箱 · 六个 Agent Skills，串联设定、场景契约、正文起草、剧情审校、文风与发布校验。
+# Novel Workflow Skills · 中文长篇小说创作工具箱
+
+用六个协作的 Agent Skills 写长篇小说。作者决定故事走向，Agent 负责规划、起草和分阶段审稿，PowerShell 脚本检查文件、字数、状态和版本。**脚本不会调用模型，也不会把书稿发到网文平台。**
+
+例如，第一章里值夜人攥着钟舌，第二声钟却从河心传来。审稿时要分清：她听见了钟声，**并不知道是谁敲的**。前者可以成为后续章节的事实，后者仍是伏笔。打开 [第一章《第二声钟》](examples/harbor/drafts/第1章_第二声钟.md)，对照它的[场景契约](examples/harbor/control/contracts/CH-0001.json)和[硬设定](examples/harbor/control/canon.json)即可看到区别。
+
+## 先跑一次
+
+需要 **PowerShell 7.2+**（命令是 `pwsh`）。从仓库根目录执行，不需要第三方 PowerShell 模块、API 密钥或全局安装。
+
+```powershell
+pwsh -NoProfile -File ./tools/test.ps1 -SmokeOnly
+```
+
+它在临时目录里建立空白新书和示例项目，运行字数、章节审计、逐行检查，并确认**即使三个检查都通过，未审核的稿件仍会被拒绝导出**。去掉 `-SmokeOnly` 可运行完整回归测试。
+
+## 选一种方式开始
+
+### 用示例练习
+
+```powershell
+pwsh -NoProfile -File ./tools/new-workspace.ps1 -Destination ../harbor-demo -Example
+```
+
+用支持 Agent Skills 的客户端打开新目录。六个技能已并排复制到新项目的 `.agents/skills/`，不改全局技能。若客户端不自动发现，直接指定该目录下对应的 `SKILL.md`。
+
+```text
+用 $novel-review-optimizer 审核 drafts/第1章_第二声钟.md。
+对照 harbor-project.json 与 CH-0001，区分已发生事实、人物推断和不可提前揭示的信息。
+只给审稿意见，不改正文，不导出。
+```
+
+### 从空白新书开始
+
+```powershell
+pwsh -NoProfile -File ./tools/new-workspace.ps1 -Destination ../my-book -ProjectCode mist
+```
+
+目标目录必须不存在。项目码以英文字母开头，可含数字、下划线和短横线，最长 40 个字符。书名和正文可以用中文。新书只有基础文件，没有示例人物、剧情或审批记录。首次检查出现 `EMPTY_HORIZON` 是正常的，表示还没有首章计划。
+
+打开 `my-book`，先规划，再写作。例如：
+
+```text
+用 $novel-bible，入口是 mist-project.json。
+我想写一部悬疑小说：旧物修复师每修好一件东西，就会忘掉一件自己的往事。
+先问我两个会影响结局的问题。确认后只展开第一章，建立硬设定、正式章名、
+文风、细纲和场景契约，同步规划窗口与读者复盘范围，重建依赖图并校验。
+```
+
+```text
+用 $novel-chapter-pipeline 写第一章。按契约起草，审核人物选择与代价，
+没有外部风格样本就跳过文风迁移。跑完终审和门禁后停下，等我决定是否导出。
+```
+
+已有小说？保留原书目录，把六个技能并排放到客户端使用的技能目录，先检查同名冲突。不要把初始化命令指向旧书。可先用 `$novel-bible` 梳理已有设定，再参考[示例配置](examples/harbor/harbor-project.json)建立自己的入口。
+
+## 哪个技能负责什么
+
+| 入口 | 用在什么时候 | 交付 |
+|---|---|---|
+| [novel-bible](skills/novel-bible/SKILL.md) | 开书、改设定、排细纲 | 硬设定、滚动规划、场景契约 |
+| [novel-chapter-pipeline](skills/novel-chapter-pipeline/SKILL.md) | 完整写章、续写、恢复、批量或导出 | 阶段记录、版本绑定、本地发布稿 |
+| [novel-generator](skills/novel-generator/SKILL.md) | 只想要草稿或重写场景 | 候选正文、交接说明 |
+| [novel-review-optimizer](skills/novel-review-optimizer/SKILL.md) | 审核逻辑、人物选择和前后承接 | 事实锁或具体返工建议 |
+| [novel-style-transfer](skills/novel-style-transfer/SKILL.md) | 有已分类且可使用的文风样本 | 不改变情节事实的表达修订 |
+| [novel-final-review](skills/novel-final-review/SKILL.md) | 结构已定，只修文字 | 终审稿、修改摘要和遗留问题 |
+
+## 从草稿到导出
+
+```text
+场景契约 → 候选稿 → 剧情审核与事实锁 → 可选文风修订 → 文字终审
+                ↑ 发现剧情问题时退回                 ↓
+      本地发布稿 ← 核对版本与阶段状态 ← 同步已发生事实 ← 三道脚本检查
+```
+
+- **规划和事实分开。** 场景契约写计划，事实锁记下本章已经发生的事；不能把后文计划当成角色已知的信息。
+- **审核和版本绑定。** 正文、硬设定或契约的原始字节变化后，不能沿用旧审批。换行符和编码变化也会影响 SHA-256。
+- **文学判断留给人和 Agent。** 统计预警不能证明一章不好读；通过脚本也不代表因果成立。角色动机、阅读体验和事实锁仍需实读。
+- **导出仅限本地。** 目标必须匹配项目配置，已有同名发布稿默认不覆盖。工具不提供自动连载、云端同步或备份服务。
+
+继续阅读：[命令与排错](docs/workflow.md) · [六技能协同契约](skills/novel-chapter-pipeline/references/collaboration-contract.md) · [章节记录模板](skills/novel-chapter-pipeline/references/workflow-artifacts.md) · [设定变更与迁移](skills/novel-bible/references/project-control.md)

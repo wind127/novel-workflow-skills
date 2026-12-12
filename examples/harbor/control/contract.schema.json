@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "可写章节契约（示例）",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "projectCode",
+    "chapterId",
+    "number",
+    "revision",
+    "planStatus",
+    "title",
+    "arcId",
+    "previousChapterId",
+    "nextChapterId",
+    "canonVersion",
+    "sources",
+    "forbiddenReveals",
+    "povDefault",
+    "time",
+    "locations",
+    "chapterGoal",
+    "chapterObstacle",
+    "chapterChoice",
+    "chapterCost",
+    "scenes",
+    "handoff"
+  ],
+  "properties": {
+    "chapterId": {
+      "type": "string",
+      "pattern": "^CH-[0-9]{4,}$"
+    },
+    "number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "planStatus": {
+      "const": "scene_ready"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "object",
+      "required": [
+        "outline",
+        "reads"
+      ]
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "order",
+          "pov",
+          "locationId",
+          "time",
+          "goal",
+          "obstacle",
+          "choice",
+          "cost",
+          "turn",
+          "evidence",
+          "reads",
+          "writes",
+          "foreshadowOps",
+          "outcome",
+          "hook"
+        ],
+        "properties": {
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reads": {
+            "type": "array"
+          },
+          "writes": {
+            "type": "array"
+          },
+          "foreshadowOps": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "required": [
+        "fromPrevious",
+        "toNext"
+      ]
+    }
+  }
+}

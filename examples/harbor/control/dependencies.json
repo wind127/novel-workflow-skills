@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectCode": "harbor",
+  "generated": true,
+  "sourceCanonVersion": "v1",
+  "sourceCanonSemanticSha256": "6f6356f5c1042263a33cdbb592dd7b330d19e9fbf50e08e16a093d6ba07731ec",
+  "sourceContractSemanticSha256": {
+    "CH-0001.json": "2cc4a6fde09a299448ec068b4a3991a9b68880d48418f485d8ddafc16d433e92"
+  },
+  "edges": [
+    {
+      "claimId": "CAN-BELL",
+      "targets": [
+        {
+          "path": "outline.md",
+          "scope": "渡口规矩",
+          "relationship": "constrains"
+        },
+        {
+          "path": "control/contracts/CH-0001.json",
+          "scope": "章节场景契约",
+          "relationship": "reads"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectCode": "harbor",
+  "chapterId": "CH-0001",
+  "number": 1,
+  "revision": 1,
+  "planStatus": "scene_ready",
+  "title": "第二声钟",
+  "arcId": "ARC-PORT",
+  "previousChapterId": null,
+  "nextChapterId": "CH-0002",
+  "canonVersion": "v1",
+  "sources": {
+    "outline": "outline.md",
+    "reads": [
+      "CAN-BELL"
+    ]
+  },
+  "forbiddenReveals": [
+    "河心钟声的来源"
+  ],
+  "povDefault": "阿荻",
+  "time": "第1日夜",
+  "locations": [
+    "LOC-PIER"
+  ],
+  "chapterGoal": "让末班船准时开走",
+  "chapterObstacle": "点名册上还有个没到的人",
+  "chapterChoice": "停在第一声钟，付钱压船等人",
+  "chapterCost": "赔掉当晚工钱",
+  "scenes": [
+    {
+      "id": "CH-0001-S01",
+      "order": 1,
+      "pov": "阿荻",
+      "locationId": "LOC-PIER",
+      "time": "第1日夜",
+      "goal": "敲钟放船",
+      "obstacle": "小满没上船",
+      "choice": "付钱等人，按住钟舌",
+      "cost": "交出六枚铜钱",
+      "turn": "第二声钟从河心传来",
+      "evidence": [
+        "干燥的空座",
+        "贴在掌心的钟舌"
+      ],
+      "reads": [
+        "CAN-BELL"
+      ],
+      "writes": [],
+      "foreshadowOps": [],
+      "outcome": "船还系在岸边",
+      "hook": "谁在河心敲钟？"
+    }
+  ],
+  "handoff": {
+    "fromPrevious": "开篇",
+    "toNext": "查明第二声钟的方向，不能预设敲钟者身份。"
+  }
+}

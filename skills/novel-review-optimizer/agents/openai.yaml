@@ -1,0 +1,4 @@
+interface:
+  display_name: "小说剧情审核与事实锁"
+  short_description: "审核章节因果、连续性与设定边界，并建立事实锁或返工路由。"
+  default_prompt: "使用 $novel-review-optimizer 审核这个候选章并给出事实锁或明确的返工路由。"

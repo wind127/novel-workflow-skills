@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectCode": "harbor",
+  "canonVersion": "v1",
+  "strengths": [
+    "hard"
+  ],
+  "states": [
+    "active"
+  ],
+  "entities": [
+    {
+      "id": "LOC-PIER",
+      "name": "北渡口"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CAN-BELL",
+      "kind": "rule",
+      "subjectId": "LOC-PIER",
+      "predicate": "渡船离开北岸前，值夜人须在码头敲两下铜钟。",
+      "strength": "hard",
+      "state": "active",
+      "sources": [
+        "outline.md#渡口规矩"
+      ],
+      "impacts": [
+        {
+          "path": "outline.md",
+          "scope": "渡口规矩",
+          "relationship": "constrains"
+        }
+      ]
+    }
+  ]
+}

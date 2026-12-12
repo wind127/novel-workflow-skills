@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectCode": "harbor",
+  "dataPolicy": {
+    "noFabricatedMetrics": true
+  },
+  "cadence": {
+    "batchSize": 1
+  },
+  "signalDefinitions": [
+    {
+      "id": "continueReading",
+      "type": "ratio"
+    }
+  ],
+  "cycles": [
+    {
+      "id": "RC-01",
+      "fromChapter": 1,
+      "toChapter": 1,
+      "status": "planned",
+      "productPromise": "值夜人必须为一次例外负责。",
+      "entryQuestion": "她会让末班船开走吗？",
+      "payoff": "她拦船，河心却响了钟。",
+      "primaryRisk": "钟声规则不清楚",
+      "signals": {
+        "continueReading": {
+          "value": null,
+          "sampleSize": null,
+          "source": null,
+          "collectedAt": null
+        }
+      },
+      "editorialReview": null,
+      "decision": null
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "小说文风迁移与表达定稿"
+  short_description: "按项目文风与分类样本完成表达定稿，并严格保持故事事实不变。"
+  default_prompt: "使用 $novel-style-transfer 按项目文风和分类样本完成表达定稿，不改变任何故事事实。"

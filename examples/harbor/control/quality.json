@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0.0",
+  "globalHard": [
+    {
+      "id": "G-001",
+      "pattern": "此处待补",
+      "reason": "草稿占位符",
+      "replacement": "补完情节或删除占位符"
+    }
+  ],
+  "ancientHard": [],
+  "warnings": []
+}

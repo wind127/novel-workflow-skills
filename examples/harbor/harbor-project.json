@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectCode": "harbor",
+  "authority": {
+    "precedence": [
+      "user-current-instruction",
+      "hard-canon",
+      "published-body",
+      "chapter-contract",
+      "outline",
+      "learnings"
+    ]
+  },
+  "paths": {
+    "body": "drafts",
+    "workflow": "workflow",
+    "publish": "published",
+    "learnings": "learnings",
+    "styleReference": "style.md",
+    "titleTable": "titles.md",
+    "chapterOutline": "outline.md",
+    "canonRegistry": "control/canon.json",
+    "dependencyMap": "control/dependencies.json",
+    "migrations": "control/migrations.json",
+    "qualityRules": "control/quality.json",
+    "readerLoop": "control/reader-loop.json",
+    "contracts": "control/contracts",
+    "contractSchema": "control/contract.schema.json"
+  },
+  "modules": [
+    {
+      "id": "10",
+      "name": "正式章名",
+      "path": "titles.md",
+      "required": true
+    },
+    {
+      "id": "11",
+      "name": "文字风格",
+      "path": "style.md",
+      "required": true
+    },
+    {
+      "id": "12",
+      "name": "滚动细纲",
+      "path": "outline.md",
+      "required": true
+    }
+  ],
+  "planning": {
+    "draftedThrough": 0,
+    "detailedHorizon": 1,
+    "plannedChapterCeiling": 3,
+    "arcTimeBudgets": [
+      {
+        "arcId": "ARC-PORT",
+        "fromChapter": 1,
+        "toChapter": 3,
+        "jDays": 2,
+        "rjRatio": "1:1",
+        "contractDayPattern": "^第(?<start>\\d+)(?:至(?<end>\\d+))?日"
+      }
+    ],
+    "readerLoop": {
+      "batchSize": 1,
+      "noFabricatedMetrics": true
+    }
+  },
+  "terminology": {
+    "legacyRealmProgressPattern": ""
+  },
+  "quality": {
+    "minChars": 100,
+    "maxChars": 500,
+    "dualRegister": false,
+    "forbiddenTermsFile": "control/quality.json"
+  },
+  "workflow": {
+    "contextChapterField": "- 章节号：",
+    "chapterIdField": "- Chapter ID：",
+    "contextHashField": "- 正文 SHA-256：",
+    "canonVersionField": "- Canon 版本：",
+    "canonHashField": "- Canon SHA-256：",
+    "contractHashField": "- Contract SHA-256：",
+    "requiredPassedStages": [
+      "review-optimizer",
+      "final-review",
+      "final-gate",
+      "learnings-sync"
+    ],
+    "hashAlgorithm": "SHA-256"
+  }
+}

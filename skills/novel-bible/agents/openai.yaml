@@ -1,0 +1,4 @@
+interface:
+  display_name: "小说宝典与滚动规划"
+  short_description: "规划并维护可直接写作的中文网文宝典、设定控制面与滚动细纲。"
+  default_prompt: "使用 $novel-bible 为这个小说项目建立可执行的宝典、设定控制面和滚动细纲。"
