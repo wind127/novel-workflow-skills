@@ -158,3 +158,93 @@ Assert-Result ($matched.reader -eq 'model' -and $matched.counts.candidate -eq 1 
 Add-Content -LiteralPath "$trialRoot/reverse/order/reader/B.md" -Value '反序漂移'
 Assert-Rejected { & $cross -Directory $trialRoot } '反序稿漂移'
 Write-Host 'PASS 模型双序计票、缺票、分歧、反序稿保护'
+
+# Synthetic reader forms test validation only. No literary result is inferred here.
+$serial = Join-Path $PSScriptRoot 'measure-serial.ps1'
+$examplePages = Join-Path $PSScriptRoot '../examples/harbor/drafts'
+$exampleScan = & $serial -Drafts $examplePages
+Assert-Result ($exampleScan.chapters -eq 1 -and $exampleScan.rows[0].chapter -eq 1) '示例中文 H1 章序'
+$pages = Join-Path $Work 'serial-pages'
+$survey = Join-Path $Work 'serial-reading'
+$null = New-Item -ItemType Directory -Path $pages
+$line = '临走前，她在门口那盆旧水仙底下压了一张车票。那是最后一班车，要到十二点半才进站。'
+foreach ($n in 1,3) {
+    @("# 第$($n)章 等车",'', $line) | Set-Content -LiteralPath "$pages/第$($n)章_等车.md"
+}
+Assert-Rejected { & $serial -Drafts $pages } '章序断开'
+@('# 第三章 等车','', $line) | Set-Content -LiteralPath "$pages/第2章_等车.md"
+Assert-Rejected { & $serial -Drafts $pages } '章名或正文无效'
+@('# 第2章 等车','', $line) | Set-Content -LiteralPath "$pages/第2章_等车.md"
+$scan = & $serial -Drafts $pages -MaxChars 20 -Json | ConvertFrom-Json
+Assert-Result ($scan.chapters -eq 3 -and $scan.duplicateParagraphs.Count -eq 2 -and
+    $scan.outside.Count -eq 3 -and $scan.recurring.Count -ge 1) '漏报重复与篇幅'
+Assert-Rejected { & $serial -Drafts $pages -Windows '2-3,1-2' -Directory $survey } '选段倒序'
+Assert-Rejected { & $serial -Drafts $pages -Windows '1-2,2-3' -Directory $survey } '选段倒序'
+Assert-Rejected { & $serial -Drafts $pages -Windows '3-4' -Directory $survey } '选段缺章'
+$prep = & $serial -Drafts $pages -Windows '1-2,3-3' -Directory $survey
+Assert-Result ($prep.chapters -eq 3 -and $prep.windows -eq 2) '连读冻结'
+Assert-Rejected { & $serial -Drafts $pages -Windows '1-1' -Directory $survey } '目录已存在'
+$blank = & $serial -Directory $survey -Reader model
+Assert-Result (-not $blank.complete -and $blank.reviews -eq 0 -and
+    $null -eq $blank.rows[0].distribution.voice) '空票计成零分'
+function Save-SerialTest($Votes) {
+    ConvertTo-Json -Depth 10 -InputObject @($Votes) | Set-Content -LiteralPath "$survey/reviews/sample.json"
+}
+$votes = Get-Content -LiteralPath "$survey/review-template.json" -Raw | ConvertFrom-Json
+foreach ($vote in $votes) {
+    $vote.reader='model'; $vote.reviewer='reader1'
+    $vote.keep.chapter=$vote.from; $vote.keep.quote='她在门口那盆旧水仙底下压了一张车票'; $vote.keep.note='测试依据'
+    $vote.next='测试期待'; $vote.fix='测试修订'
+    foreach ($dimension in 'pull','voice','continuity','agency','payoff') {
+        $vote.scores.$dimension=2; $vote.basis.$dimension='测试依据'
+    }
+}
+$v = $votes[0]
+$v.pause=$v.keep
+Save-SerialTest @($v)
+$partial = & $serial -Directory $survey -Reader model -Json | ConvertFrom-Json
+Assert-Result ($partial.pending.Count -eq 1 -and $partial.pending[0] -eq '3-3') '漏票未报告'
+Save-SerialTest @($v,$v)
+Assert-Rejected { & $serial -Directory $survey -Reader model } '重复评读'
+$v.scores.pull=4
+Save-SerialTest $votes
+Assert-Rejected { & $serial -Directory $survey -Reader model } '分数超界'
+$v.scores.pull=1.5
+Save-SerialTest $votes
+Assert-Rejected { & $serial -Directory $survey -Reader model } '需要整数'
+$v.scores.pull=0; $v.basis.voice=' '
+Save-SerialTest $votes
+Assert-Rejected { & $serial -Directory $survey -Reader model } '缺少该维度'
+$v.basis.voice='测试依据'; $v.keep.chapter=3
+Save-SerialTest $votes
+Assert-Rejected { & $serial -Directory $survey -Reader model } '引用不在'
+$v.keep.chapter=1; $text=$v.keep.quote; $v.keep.quote='这是一段原文里不存在的话。'
+Save-SerialTest $votes
+Assert-Rejected { & $serial -Directory $survey -Reader model } '引用不在'
+$v.keep.quote=$text; $hash=$v.windowHash; $v.windowHash=$votes[1].windowHash
+Save-SerialTest $votes
+Assert-Rejected { & $serial -Directory $survey -Reader model } '选段已变化'
+$v.windowHash=$hash
+$self = $v.PSObject.Copy(); $self.reader='self'
+Save-SerialTest @($v,$votes[1],$self)
+$m = & $serial -Directory $survey -Reader model
+$h = & $serial -Directory $survey -Reader human
+$own = & $serial -Directory $survey -Reader self
+Assert-Result ($m.complete -and $m.readers -eq 1 -and $m.reviews -eq 2 -and
+    $m.rows[0].distribution.pull[0] -eq 1 -and $m.rows[0].firstPauseChapters[0] -eq 1 -and
+    $m.rows[1].noPause -eq 1 -and $h.reviews -eq 0 -and $own.reviews -eq 1) '分布或来源混算'
+$manifestFile = "$survey/windows.json"
+$beforeEdit = [IO.File]::ReadAllText($manifestFile)
+$groupsForTest = $beforeEdit | ConvertFrom-Json
+$groupsForTest[0].files[0].sha256 = @()
+ConvertTo-Json -InputObject $groupsForTest -Depth 8 | Set-Content -LiteralPath $manifestFile
+Assert-Rejected { & $serial -Directory $survey -Reader model } '选段版本或顺序变化'
+$groupsForTest[0].windowHash = @()
+ConvertTo-Json -InputObject $groupsForTest -Depth 8 | Set-Content -LiteralPath $manifestFile
+Assert-Rejected { & $serial -Directory $survey -Reader model } '选段哈希不符'
+[IO.File]::WriteAllText($manifestFile,$beforeEdit)
+Add-Content -LiteralPath "$survey/reader/第2章_等车.md" -Value '改过一个字。'
+Assert-Rejected { & $serial -Directory $survey -Reader model } '选段哈希不符'
+@('# 第1章 别名','', $line) | Set-Content -LiteralPath "$pages/第1章_别名.md"
+Assert-Rejected { & $serial -Drafts $pages } '重复章号'
+Write-Host 'PASS 连载扫描、冻结、防错绑、原文证据、分维度统计与来源隔离'
