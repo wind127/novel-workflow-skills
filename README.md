@@ -1,28 +1,22 @@
 # Novel Workflow Skills 2.0 · 中文长篇小说创作工具箱
 
-用六个协作的 Agent Skills 写长篇小说。作者决定故事走向，Agent 负责规划、起草和分阶段审稿，PowerShell 脚本检查文件、字数、状态和版本。**脚本不会调用模型，也不会把书稿发到网文平台。**
+**末班船该开了，点名册上还差一个人。** 从钟声写起，还是先让读者看见那个空座？同一份[场景契约](examples/harbor/control/contracts/CH-0001.json)，试试四种开头。
 
-**先读小说，再看流程。** 下载后用浏览器打开 [《第二声钟》四稿试读](benchmarks/read.html)。四份稿子来自同一份[场景契约](examples/harbor/control/contracts/CH-0001.json)，分别把注意力放在不同的瞬间。先挑出最想追读的一版，再揭晓写法。换题材可读 [《借一只耳朵》](benchmarks/progression/第1章_借一只耳朵.md)：窑工第一次凭自己的本事，叫师兄改了主意。
+[![《第二声钟》四稿首句对读。A 写敲钟，B 听脚步，C 有人朝岸上招手，D 船上的人挪出位置。](docs/images/first-lines.svg)](benchmarks/read.html)
 
-## 选档位，别给每章同样的预算
+**直接读全文**　[A 稿](examples/harbor/drafts/第1章_第二声钟.md) · [B 稿](benchmarks/harbor/three/第1章_第二声钟.md) · [C 稿](benchmarks/harbor/one/第1章_第二声钟.md) · [D 稿](benchmarks/harbor/two/第1章_第二声钟.md) · [换个故事《借一只耳朵》](benchmarks/progression/第1章_借一只耳朵.md)
 
-| 模式 | 实际写什么 | 适合 |
-|---|---|---|
-| Fast | 一份整稿，做首读和事实检查 | 过渡章、已有清楚写法的日常场景 |
-| Pro · 默认 | 同一处关键场面试写两种演法，胜出的一版写全章，再检查最弱处 | 常规连载 |
-| Master | 三份完整候选，匿名初读，多视角审查，最后只保留一个正式工作稿 | 开篇、转折、卷末高潮 |
+打开[四稿试读页](benchmarks/read.html)，点击 **Download raw file** 下载，在浏览器中打开就能切换版本。先选最想追读的一稿，再展开页尾看写法。四篇来自一份旧稿和三次定向练习，篇幅有别。
 
-新书可用 `-Profile general`（通用）、`progression`（成长、经营、竞技）、`mystery`（悬疑）、`relationship`（关系）。档位不影响审批要求。没有参考样本也做原创声音复读，不要求模仿其他作者。
+## 把关键场面写出两种可能
 
-从 [2.0 使用与旧书升级](docs/v2.md) 开始，或直接看[实测报告](benchmarks/study-2.0.md)。同题独立创作的 12 组稿件中，初版 Pro 有 9 组在两种展示顺序下都获模型评读者选择，3 组意见分歧。没有真人投票。报告列出这轮发现的缺陷、修订和新题复测，详见[匿名评读方法](benchmarks/README.md)。
+六个 Agent Skills 帮你排细纲、试写和审稿。PowerShell 脚本只做本地检查和导出，不调用模型，也不会把书稿发到网文平台。默认 Pro 模式先试写同一场戏的两种演法，选出更合适的再写全章。连载时，场景契约记录计划，审稿时另记**人物已经知道什么、读者还不能知道什么**。改了正文或硬设定，旧审批就不能沿用。
 
-## 连载怎样评
-
-[连载评测指南](benchmarks/serial.md)提供三步命令，从扫描整卷、冻结连续选段到核对读者的原句证据。分开看追读、选择、声音、兑现和连续性。自审、模型评语和真人票各自统计。[连读与新题实测](benchmarks/study-2.0.1.md)还保留了改后仍有分歧的地方。
+[用示例练习](#用示例练习) · [从空白新书开始](#从空白新书开始) · [已有小说如何升级](docs/v2.md) · [六个技能的分工](#哪个技能负责什么)
 
 ## 先跑一次
 
-需要 **PowerShell 7.2+**（命令是 `pwsh`）。从仓库根目录执行，不需要第三方 PowerShell 模块、API 密钥或全局安装。
+需要 **PowerShell 7.2+**（命令是 `pwsh`）。下载仓库后从根目录执行，不需要第三方 PowerShell 模块、API 密钥或全局安装。
 
 ```powershell
 pwsh -NoProfile -File ./tools/test.ps1 -SmokeOnly
@@ -54,7 +48,7 @@ pwsh -NoProfile -File ./tools/new-workspace.ps1 -Destination ../my-book -Project
 
 目标目录必须不存在。项目码以英文字母开头，可含数字、下划线和短横线，最长 40 个字符。书名和正文可以用中文。新书只有基础文件，没有示例人物、剧情或审批记录。首次检查出现 `EMPTY_HORIZON` 是正常的，表示还没有首章计划。
 
-打开 `my-book`，先规划，再写作。例如：
+打开 `my-book`，先规划，再写作。
 
 ```text
 用 $novel-bible，入口是 mist-project.json。
@@ -70,6 +64,16 @@ pwsh -NoProfile -File ./tools/new-workspace.ps1 -Destination ../my-book -Project
 ```
 
 已有小说？保留原书目录，把六个技能并排放到客户端使用的技能目录，先检查同名冲突。不要把初始化命令指向旧书。可先用 `$novel-bible` 梳理已有设定，再参考[示例配置](examples/harbor/harbor-project.json)建立自己的入口。
+
+## 选档位，别给每章同样的预算
+
+| 模式 | 实际写什么 | 适合 |
+|---|---|---|
+| Fast | 一份整稿，做首读和事实检查 | 过渡章、已有清楚写法的日常场景 |
+| Pro · 默认 | 同一处关键场面试写两种演法，胜出的一版写全章，再检查最弱处 | 常规连载 |
+| Master | 三份完整候选，匿名初读，多视角审查，最后只保留一个正式工作稿 | 开篇、转折、卷末高潮 |
+
+新书可用 `-Profile general`（通用）、`progression`（成长、经营、竞技）、`mystery`（悬疑）、`relationship`（关系）。档位不影响审批要求。没有参考样本也做原创声音复读，不要求模仿其他作者。
 
 ## 哪个技能负责什么
 
@@ -90,9 +94,15 @@ pwsh -NoProfile -File ./tools/new-workspace.ps1 -Destination ../my-book -Project
       本地发布稿 ← 核对版本与阶段状态 ← 同步已发生事实 ← 三道脚本检查
 ```
 
-- **规划和事实分开。** 场景契约写计划，事实锁记下本章已经发生的事；不能把后文计划当成角色已知的信息。
+- **规划和事实分开。** 场景契约写计划，事实锁记下本章已经发生的事。不能把后文计划当成角色已知的信息。
 - **审核和版本绑定。** 正文、硬设定或契约的原始字节变化后，不能沿用旧审批。换行符和编码变化也会影响 SHA-256。
-- **文学判断留给人和 Agent。** 统计预警不能证明一章不好读；通过脚本也不代表因果成立。角色动机、阅读体验和事实锁仍需实读。
+- **文学判断留给人和 Agent。** 统计预警不能证明一章不好读。通过脚本也不代表因果成立。角色动机、阅读体验和事实锁仍需实读。
 - **导出仅限本地。** 目标必须匹配项目配置，已有同名发布稿默认不覆盖。工具不提供自动连载、云端同步或备份服务。
 
-继续阅读：[命令与排错](docs/workflow.md) · [六技能协同契约](skills/novel-chapter-pipeline/references/collaboration-contract.md) · [章节记录模板](skills/novel-chapter-pipeline/references/workflow-artifacts.md) · [设定变更与迁移](skills/novel-bible/references/project-control.md)
+[命令与排错](docs/workflow.md) · [六技能协同契约](skills/novel-chapter-pipeline/references/collaboration-contract.md) · [章节记录模板](skills/novel-chapter-pipeline/references/workflow-artifacts.md) · [设定变更与迁移](skills/novel-bible/references/project-control.md)
+
+## 怎么评估成稿
+
+从 [2.0 使用与旧书升级](docs/v2.md) 开始，或直接看[实测报告](benchmarks/study-2.0.md)。同题独立创作的 12 组稿件中，初版 Pro 有 9 组在两种展示顺序下都获模型评读者选择，3 组意见分歧。没有真人投票。报告列出这轮发现的缺陷、修订和新题复测，详见[匿名评读方法](benchmarks/README.md)。
+
+[连载评测指南](benchmarks/serial.md)提供三步命令，从扫描整卷、冻结连续选段到核对读者的原句证据。分开看追读、选择、声音、兑现和连续性。自审、模型评语和真人票各自统计。[连读与新题实测](benchmarks/study-2.0.1.md)还保留了改后仍有分歧的地方。

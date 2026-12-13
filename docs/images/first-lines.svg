@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="452" viewBox="0 0 960 452" role="img" aria-labelledby="title desc">
+<title id="title">第二声钟 · 四稿试读</title>
+<desc id="desc">北渡口第一章，四个版本的开场节选。</desc>
+<rect width="960" height="452" fill="#FAF6EB"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+<rect x="0" y="0" width="960" height="155" rx="0" fill="#DCE9E3"/>
+<circle cx="780" cy="65" r="41" fill="#FFF7D9"/>
+<path d="M405 136 L430 116 448 112 525 85 557 89 604 64 655 78 701 56 757 90 790 82 818 89 887 52 903 56 960 29 V155 H295Z" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#B3CCC6"/>
+<path d="M378 144 L497 124 546 96 580 103 662 89 741 112 793 95 824 102 913 69 960 77 V155 H378 Z" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#739C97"/>
+<path d="M0 139 Q390 125 621 120 T960 102 V155 H0 Z" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#D6E5DE"/>
+<path d="M580 111 H822 M480 134 H697 M759 129 H941 M649 143 H838" stroke="#FAF6EB" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M619 110 Q716 131 801 107 L782 127 H648 Z" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#173F41"/>
+<path d="M667 117 V99 Q669 79 689 79 H739 Q758 80 764 114 Z" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#173F41"/>
+<path d="M676 114 V97 Q678 87 688 87 H695 V115 M708 115 V87 H722 V115 M734 115 V87 Q750 88 754 114" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#96B5AB"/>
+<path d="M603 53 Q610 50 616 57 Q620 48 629 47 M647 35 Q651 34 656 37 Q659 32 664 32" stroke="#32595A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="45" y="61" font-size="23" font-weight="600" fill="#275D56" text-anchor="start" letter-spacing="2">北渡口   /   第一章</text>
+<text x="42" y="125" font-size="54" font-weight="700" fill="#143C3C" text-anchor="start" font-family="'Songti SC', 'Noto Serif CJK SC', 'SimSun', serif" letter-spacing="6">第二声钟</text>
+<text x="293" y="119" font-size="26" font-weight="600" fill="#943F26" text-anchor="start">四稿试读</text>
+<text x="52" y="211" font-size="28" font-weight="700" fill="#A13C1B" text-anchor="start" font-family="Consolas, 'SFMono-Regular', 'Liberation Mono', monospace">A</text>
+<text x="104" y="211" font-size="32" font-weight="500" fill="#1D3938" text-anchor="start" font-family="'Songti SC', 'Noto Serif CJK SC', 'SimSun', serif">阿荻敲了一下钟。</text>
+<path d="M48 232 H914" stroke="#DEDAC9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="52" y="277" font-size="28" font-weight="700" fill="#A13C1B" text-anchor="start" font-family="Consolas, 'SFMono-Regular', 'Liberation Mono', monospace">B</text>
+<text x="104" y="277" font-size="32" font-weight="500" fill="#1D3938" text-anchor="start" font-family="'Songti SC', 'Noto Serif CJK SC', 'SimSun', serif">敲头一声钟的时候，阿荻在听脚步。</text>
+<path d="M48 298 H914" stroke="#DEDAC9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="52" y="343" font-size="28" font-weight="700" fill="#A13C1B" text-anchor="start" font-family="Consolas, 'SFMono-Regular', 'Liberation Mono', monospace">C</text>
+<text x="104" y="343" font-size="32" font-weight="500" fill="#1D3938" text-anchor="start" font-family="'Songti SC', 'Noto Serif CJK SC', 'SimSun', serif">第一声钟敲过，船上还有人往岸上招手。</text>
+<path d="M48 364 H914" stroke="#DEDAC9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="52" y="409" font-size="28" font-weight="700" fill="#A13C1B" text-anchor="start" font-family="Consolas, 'SFMono-Regular', 'Liberation Mono', monospace">D</text>
+<text x="104" y="409" font-size="32" font-weight="500" fill="#1D3938" text-anchor="start" font-family="'Songti SC', 'Noto Serif CJK SC', 'SimSun', serif">阿荻一敲钟，渡船上便响起一片挪屁股的声音。</text>
+</g>
+</svg>
