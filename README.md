@@ -1,44 +1,46 @@
 # Novel Workflow Skills 2.0 · 中文长篇小说创作工具箱
 
-**末班船该开了，点名册上还差一个人。** 从钟声写起，还是先让读者看见那个空座？同一份[场景契约](examples/harbor/control/contracts/CH-0001.json)，试试四种开头。
+**再敲一声钟，末班船就开。多等一个人，阿荻得赔掉今晚的工钱。**
+
+写连载时，哪一句能让人往下读？改到第三稿，主角会不会提前知道谜底？六个 Agent Skills 帮长篇作者试写关键场面、对照前文审稿，记住人物知道什么、读者还不能知道什么。
 
 [![《第二声钟》四稿首句对读。A 写敲钟，B 听脚步，C 有人朝岸上招手，D 船上的人挪出位置。](docs/images/first-lines.svg)](benchmarks/read.html)
 
-**直接读全文**　[A 稿](examples/harbor/drafts/第1章_第二声钟.md) · [B 稿](benchmarks/harbor/three/第1章_第二声钟.md) · [C 稿](benchmarks/harbor/one/第1章_第二声钟.md) · [D 稿](benchmarks/harbor/two/第1章_第二声钟.md) · [换个故事《借一只耳朵》](benchmarks/progression/第1章_借一只耳朵.md)
+**挑一句，接着读**　[A 稿](examples/harbor/drafts/第1章_第二声钟.md) · [B 稿](benchmarks/harbor/three/第1章_第二声钟.md) · [C 稿](benchmarks/harbor/one/第1章_第二声钟.md) · [D 稿](benchmarks/harbor/two/第1章_第二声钟.md) · [换个故事《借一只耳朵》](benchmarks/progression/第1章_借一只耳朵.md)
 
-打开[四稿试读页](benchmarks/read.html)，点击 **Download raw file** 下载，在浏览器中打开就能切换版本。先选最想追读的一稿，再展开页尾看写法。四篇来自一份旧稿和三次定向练习，篇幅有别。
-
-## 把关键场面写出两种可能
-
-六个 Agent Skills 帮你排细纲、试写和审稿。PowerShell 脚本只做本地检查和导出，不调用模型，也不会把书稿发到网文平台。默认 Pro 模式先试写同一场戏的两种演法，选出更合适的再写全章。连载时，场景契约记录计划，审稿时另记**人物已经知道什么、读者还不能知道什么**。改了正文或硬设定，旧审批就不能沿用。
-
-[用示例练习](#用示例练习) · [从空白新书开始](#从空白新书开始) · [已有小说如何升级](docs/v2.md) · [六个技能的分工](#哪个技能负责什么)
+[一键部署](#先跑一次) · [从空白新书开始](#从空白新书开始) · [已有小说如何升级](docs/v2.md) · [六个技能的分工](#哪个技能负责什么)
 
 ## 先跑一次
 
-需要 **PowerShell 7.2+**（命令是 `pwsh`）。下载仓库后从根目录执行，不需要第三方 PowerShell 模块、API 密钥或全局安装。
+**一键部署 Prompt**　发给能在本机执行命令的 AI 助手。
 
-```powershell
-pwsh -NoProfile -File ./tools/test.ps1 -SmokeOnly
+```text
+在新目录部署 https://github.com/wind127/novel-workflow-skills 的示例工作区，核对六个技能，给我入口。
 ```
 
-它在临时目录里建立空白新书和示例项目，运行字数、章节审计、逐行检查，并确认**即使三个检查都通过，未审核的稿件仍会被拒绝导出**。去掉 `-SmokeOnly` 可运行完整回归测试。
+**手动部署**　需要 Git 和 PowerShell 7.2+（`pwsh`）。在空目录中运行，目标 `harbor-demo` 必须尚不存在。
+
+```powershell
+git clone https://github.com/wind127/novel-workflow-skills.git
+cd novel-workflow-skills
+pwsh -NoProfile -File ./tools/new-workspace.ps1 -Destination ../harbor-demo -Example
+```
+
+看到 `readyForWriting=True` 后，用支持 Agent Skills 的客户端打开 `harbor-demo`。项目入口是 `harbor-project.json`，六个技能都在 `.agents/skills/`，不改全局设置。若客户端未自动识别，可直接指定对应的 `SKILL.md`。
 
 ## 选一种方式开始
 
 ### 用示例练习
-
-```powershell
-pwsh -NoProfile -File ./tools/new-workspace.ps1 -Destination ../harbor-demo -Example
-```
-
-用支持 Agent Skills 的客户端打开新目录。六个技能已并排复制到新项目的 `.agents/skills/`，不改全局技能。若客户端不自动发现，直接指定该目录下对应的 `SKILL.md`。
 
 ```text
 用 $novel-review-optimizer 审核 drafts/第1章_第二声钟.md。
 对照 harbor-project.json 与 CH-0001，区分已发生事实、人物推断和不可提前揭示的信息。
 只给审稿意见，不改正文，不导出。
 ```
+
+回看[场景契约](examples/harbor/control/contracts/CH-0001.json)的 `forbiddenReveals`，检查评语有没有把“河心钟声的来源”当成已经揭晓的事实。
+
+也可以下载[四稿试读页](benchmarks/read.html)（点 **Download raw file**），在浏览器中切换版本，先选最想追读的一稿，再展开页尾看写法。四篇来自一份旧稿和三次定向练习，篇幅有别。
 
 ### 从空白新书开始
 
@@ -100,6 +102,16 @@ pwsh -NoProfile -File ./tools/new-workspace.ps1 -Destination ../my-book -Project
 - **导出仅限本地。** 目标必须匹配项目配置，已有同名发布稿默认不覆盖。工具不提供自动连载、云端同步或备份服务。
 
 [命令与排错](docs/workflow.md) · [六技能协同契约](skills/novel-chapter-pipeline/references/collaboration-contract.md) · [章节记录模板](skills/novel-chapter-pipeline/references/workflow-artifacts.md) · [设定变更与迁移](skills/novel-bible/references/project-control.md)
+
+## 本地检查与导出
+
+PowerShell 脚本只做本地检查和导出，无需第三方模块或 API 密钥，不调用模型，也不会把书稿发到网文平台。试写和审稿由你使用的助手完成。
+
+在仓库根目录运行以下命令，可用临时项目检查字数、章节审计和逐行检查，并确认通过三项检查的未审核稿仍会被拒绝导出。去掉 `-SmokeOnly` 可运行完整回归测试。
+
+```powershell
+pwsh -NoProfile -File ./tools/test.ps1 -SmokeOnly
+```
 
 ## 怎么评估成稿
 
