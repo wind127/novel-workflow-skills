@@ -8,29 +8,53 @@
 
 **挑一句，接着读**　[A 稿](examples/harbor/drafts/第1章_第二声钟.md) · [B 稿](benchmarks/harbor/three/第1章_第二声钟.md) · [C 稿](benchmarks/harbor/one/第1章_第二声钟.md) · [D 稿](benchmarks/harbor/two/第1章_第二声钟.md) · [换个故事《借一只耳朵》](benchmarks/progression/第1章_借一只耳朵.md)
 
-[一键部署](#先跑一次) · [从空白新书开始](#从空白新书开始) · [已有小说如何升级](docs/v2.md) · [六个技能的分工](#哪个技能负责什么)
+[一键部署](#部署自己的写作工作区) · [从空白新书开始](#从空白新书开始) · [已有小说如何升级](docs/v2.md) · [六个技能的分工](#哪个技能负责什么)
 
-## 先跑一次
+## 部署自己的写作工作区
 
 **一键部署 Prompt**　发给能在本机执行命令的 AI 助手。
 
 ```text
-在新目录部署 https://github.com/wind127/novel-workflow-skills 的示例工作区，核对六个技能，给我入口。
+按 https://github.com/wind127/novel-workflow-skills 的 README 建空白新书并验证六个技能，缺配置再问我，给我写作入口。
 ```
 
-**手动部署**　需要 Git 和 PowerShell 7.2+（`pwsh`）。在空目录中运行，目标 `harbor-demo` 必须尚不存在。
+### 从空白新书开始
+
+需要 Git 和 PowerShell 7.2+（`pwsh`）。在本机新目录下执行。以下命令创建的工作区叫 `my-book`，项目码为 `mybook`。已有同名目录就换新路径，不读旧稿，不覆盖已有配置。脚本无需额外密钥，写作时使用已配置的 AI 助手。
 
 ```powershell
 git clone https://github.com/wind127/novel-workflow-skills.git
 cd novel-workflow-skills
+pwsh -NoProfile -File ./tools/new-workspace.ps1 -Destination ../my-book -ProjectCode mybook -Mode Pro -Profile general
+```
+
+**验收**　确认 `schemaPassed=True`，`my-book/.agents/skills/` 下有六份 `SKILL.md`，`drafts/` 为空。返回工作区和 `mybook-project.json` 的路径。新书还没规划首章，出现 `EMPTY_HORIZON` 和 `readyForWriting=False` 属于正常情况。
+
+用支持 Agent Skills 的客户端打开 `my-book`。若客户端未自动识别，直接指定相应的 `SKILL.md`。把故事构想接在这句后面。
+
+```text
+用 $novel-bible 读取 mybook-project.json，根据我的构想建立设定、首章细纲和场景契约，重建依赖图并校验，先不写正文。
+```
+
+首章计划确认后再写作。
+
+```text
+用 $novel-chapter-pipeline 按 Pro 写第一章，给关键场面试写两种演法，选一种写全。完成终审和检查后停下，等我决定是否导出。
+```
+
+项目码以英文字母开头，可含数字、下划线和短横线，最长 40 个字符。书名和正文可以用中文。写悬疑小说时可将 `-Profile general` 改为 `-Profile mystery`，例如“旧物修复师每修好一件东西，就会忘掉一件自己的往事”。
+
+**已有小说**　不要在旧书目录运行初始化命令。先按[旧书升级说明](docs/v2.md)检查同名技能，获得授权后再用 `$novel-bible` 梳理设定，参考[项目配置](examples/harbor/harbor-project.json)建立入口。
+
+### 用示例练习
+
+可选。在工具仓库根目录另建一个练习目录，保留自己的工作区。
+
+```powershell
 pwsh -NoProfile -File ./tools/new-workspace.ps1 -Destination ../harbor-demo -Example
 ```
 
-看到 `readyForWriting=True` 后，用支持 Agent Skills 的客户端打开 `harbor-demo`。项目入口是 `harbor-project.json`，六个技能都在 `.agents/skills/`，不改全局设置。若客户端未自动识别，可直接指定对应的 `SKILL.md`。
-
-## 选一种方式开始
-
-### 用示例练习
+看到 `readyForWriting=True` 后，打开 `harbor-demo`。
 
 ```text
 用 $novel-review-optimizer 审核 drafts/第1章_第二声钟.md。
@@ -41,31 +65,6 @@ pwsh -NoProfile -File ./tools/new-workspace.ps1 -Destination ../harbor-demo -Exa
 回看[场景契约](examples/harbor/control/contracts/CH-0001.json)的 `forbiddenReveals`，检查评语有没有把“河心钟声的来源”当成已经揭晓的事实。
 
 也可以下载[四稿试读页](benchmarks/read.html)（点 **Download raw file**），在浏览器中切换版本，先选最想追读的一稿，再展开页尾看写法。四篇来自一份旧稿和三次定向练习，篇幅有别。
-
-### 从空白新书开始
-
-```powershell
-pwsh -NoProfile -File ./tools/new-workspace.ps1 -Destination ../my-book -ProjectCode mist -Mode Pro -Profile mystery
-```
-
-目标目录必须不存在。项目码以英文字母开头，可含数字、下划线和短横线，最长 40 个字符。书名和正文可以用中文。新书只有基础文件，没有示例人物、剧情或审批记录。首次检查出现 `EMPTY_HORIZON` 是正常的，表示还没有首章计划。
-
-打开 `my-book`，先规划，再写作。
-
-```text
-用 $novel-bible，入口是 mist-project.json。
-我想写一部悬疑小说：旧物修复师每修好一件东西，就会忘掉一件自己的往事。
-先问我两个会影响结局的问题。确认后只展开第一章，建立硬设定、正式章名、
-文风、细纲和场景契约，同步规划窗口与读者复盘范围，重建依赖图并校验。
-```
-
-```text
-用 $novel-chapter-pipeline 按 Pro 写第一章。让主人公第一次意识到遗忘的瞬间有两种演法，
-一种从顾客的误会切入，一种从他自己试图掩饰切入，选更有力的一种写全。审核人物选择与代价，
-没有外部风格样本就跳过文风迁移。跑完终审和门禁后停下，等我决定是否导出。
-```
-
-已有小说？保留原书目录，把六个技能并排放到客户端使用的技能目录，先检查同名冲突。不要把初始化命令指向旧书。可先用 `$novel-bible` 梳理已有设定，再参考[示例配置](examples/harbor/harbor-project.json)建立自己的入口。
 
 ## 选档位，别给每章同样的预算
 
