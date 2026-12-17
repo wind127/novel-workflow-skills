@@ -1,26 +1,26 @@
-# Novel Workflow Skills 2.0 · 中文长篇小说创作工具箱
+# Novel Workflow Skills 2.0 · Writing long fiction in Chinese
 
-**再敲一声钟，末班船就开。多等一个人，阿荻得赔掉今晚的工钱。**
+**One more bell and the last ferry leaves. If A-Di waits for one more passenger, she'll lose tonight's wages.**
 
-写连载时，哪一句能让人往下读？改到第三稿，主角会不会提前知道谜底？六个 Agent Skills 帮长篇作者试写关键场面、对照前文审稿，记住人物知道什么、读者还不能知道什么。
+[简体中文](README.zh-CN.md) · [Set up your workspace](#set-up-your-writing-workspace) · [Start a new book](#start-a-new-book) · [Upgrade an existing novel](docs/v2.md) · [Meet the six Skills](#which-skill-to-use)
 
-[![《第二声钟》四稿首句对读。A 写敲钟，B 听脚步，C 有人朝岸上招手，D 船上的人挪出位置。](docs/images/first-lines.svg)](benchmarks/read.html)
+Which opening line makes someone keep reading? By draft three, has the protagonist learned the answer too early? These six Agent Skills help serial novelists try different versions of a key scene, check it against earlier chapters and track what characters know and what readers have yet to discover.
 
-**挑一句，接着读**　[A 稿](examples/harbor/drafts/第1章_第二声钟.md) · [B 稿](benchmarks/harbor/three/第1章_第二声钟.md) · [C 稿](benchmarks/harbor/one/第1章_第二声钟.md) · [D 稿](benchmarks/harbor/two/第1章_第二声钟.md) · [换个故事《借一只耳朵》](benchmarks/progression/第1章_借一只耳朵.md)
+[![Four openings for The Second Bell. A rings the bell, B listens for footsteps, C shows someone waving toward shore, and D has passengers make room.](docs/images/first-lines.svg)](benchmarks/read.html)
 
-[一键部署](#部署自己的写作工作区) · [从空白新书开始](#从空白新书开始) · [已有小说如何升级](docs/v2.md) · [六个技能的分工](#哪个技能负责什么)
+**Pick a first line and keep reading**　[Draft A](examples/harbor/drafts/第1章_第二声钟.md) · [Draft B](benchmarks/harbor/three/第1章_第二声钟.md) · [Draft C](benchmarks/harbor/one/第1章_第二声钟.md) · [Draft D](benchmarks/harbor/two/第1章_第二声钟.md) · [Try another story, *Borrow an Ear*](benchmarks/progression/第1章_借一只耳朵.md)
 
-## 部署自己的写作工作区
+## Set up your writing workspace
 
-**一键部署 Prompt**　发给能在本机执行命令的 AI 助手。
+**Give this prompt to an AI assistant that can run commands locally.**
 
 ```text
-按 https://github.com/wind127/novel-workflow-skills 的 README 建空白新书并验证六个技能，缺配置再问我，给我写作入口。
+Follow the README at https://github.com/wind127/novel-workflow-skills to create a blank book and verify all six Skills. Ask only for missing settings and show me where to start writing.
 ```
 
-### 从空白新书开始
+### Start a new book
 
-需要 Git 和 PowerShell 7.2+（`pwsh`）。在本机新目录下执行。以下命令创建的工作区叫 `my-book`，项目码为 `mybook`。已有同名目录就换新路径，不读旧稿，不覆盖已有配置。脚本无需额外密钥，写作时使用已配置的 AI 助手。
+Use Git and PowerShell 7.2+ (`pwsh`) in a new local directory. These commands create a workspace called `my-book` with project code `mybook`. Choose a fresh path if that folder already exists. Leave old drafts unread and existing settings untouched. The scripts require no extra key. Use your configured AI assistant for writing.
 
 ```powershell
 git clone https://github.com/wind127/novel-workflow-skills.git
@@ -28,92 +28,90 @@ cd novel-workflow-skills
 pwsh -NoProfile -File ./tools/new-workspace.ps1 -Destination ../my-book -ProjectCode mybook -Mode Pro -Profile general
 ```
 
-**验收**　确认 `schemaPassed=True`，`my-book/.agents/skills/` 下有六份 `SKILL.md`，`drafts/` 为空。返回工作区和 `mybook-project.json` 的路径。新书还没规划首章，出现 `EMPTY_HORIZON` 和 `readyForWriting=False` 属于正常情况。
+**Check the installation.** Look for `schemaPassed=True`, six `SKILL.md` files under `my-book/.agents/skills/` and an empty `drafts/` folder. Return the paths to the workspace and `mybook-project.json`. A new book has no chapter plan yet, so `EMPTY_HORIZON` and `readyForWriting=False` are expected.
 
-用支持 Agent Skills 的客户端打开 `my-book`。若客户端未自动识别，直接指定相应的 `SKILL.md`。把故事构想接在这句后面。
-
-```text
-用 $novel-bible 读取 mybook-project.json，根据我的构想建立设定、首章细纲和场景契约，重建依赖图并校验，先不写正文。
-```
-
-首章计划确认后再写作。
+Open `my-book` in a client that supports Agent Skills. If discovery fails, point the client at the relevant `SKILL.md`. Add your story idea after this prompt.
 
 ```text
-用 $novel-chapter-pipeline 按 Pro 写第一章，给关键场面试写两种演法，选一种写全。完成终审和检查后停下，等我决定是否导出。
+Use $novel-bible to read mybook-project.json. Build the story bible, a detailed outline of Chapter 1 and a scene contract from my idea. Rebuild and validate the dependency graph. Hold off on writing the chapter.
 ```
 
-项目码以英文字母开头，可含数字、下划线和短横线，最长 40 个字符。书名和正文可以用中文。写悬疑小说时可将 `-Profile general` 改为 `-Profile mystery`，例如“旧物修复师每修好一件东西，就会忘掉一件自己的往事”。
+Once you've approved the plan for Chapter 1, start drafting.
 
-**已有小说**　不要在旧书目录运行初始化命令。先按[旧书升级说明](docs/v2.md)检查同名技能，获得授权后再用 `$novel-bible` 梳理设定，参考[项目配置](examples/harbor/harbor-project.json)建立入口。
+```text
+Use $novel-chapter-pipeline to write Chapter 1 in Pro mode. Try two ways of staging the key scene and develop one into a complete chapter. Stop after the final review and checks. Wait for my decision on exporting.
+```
 
-### 用示例练习
+The project code must start with A–Z or a–z. Use only ASCII letters, digits, underscores and hyphens, up to 40 characters in all. Book titles and prose can be in Chinese. For a mystery, change `-Profile general` to `-Profile mystery`. Try a premise like “Every time a restorer fixes an antique, one of their own memories disappears.”
 
-可选。在工具仓库根目录另建一个练习目录，保留自己的工作区。
+**Already writing a novel?** Keep the initialization command away from the existing book folder. Check for conflicting Skill names in the [upgrade guide](docs/v2.md). Once authorized, use `$novel-bible` to organize the story world and create an entry point based on the [sample configuration](examples/harbor/harbor-project.json).
+
+### Practice with the sample
+
+Optionally, run this in the tool repository to create a practice directory separate from your own workspace.
 
 ```powershell
 pwsh -NoProfile -File ./tools/new-workspace.ps1 -Destination ../harbor-demo -Example
 ```
 
-看到 `readyForWriting=True` 后，打开 `harbor-demo`。
+When you see `readyForWriting=True`, open `harbor-demo`.
 
 ```text
-用 $novel-review-optimizer 审核 drafts/第1章_第二声钟.md。
-对照 harbor-project.json 与 CH-0001，区分已发生事实、人物推断和不可提前揭示的信息。
-只给审稿意见，不改正文，不导出。
+Use $novel-review-optimizer to review drafts/第1章_第二声钟.md.
+Compare the draft with harbor-project.json and CH-0001. Distinguish established events, character inferences and information that must stay hidden for now.
+Give review notes only. Leave the prose unchanged and do not export.
 ```
 
-回看[场景契约](examples/harbor/control/contracts/CH-0001.json)的 `forbiddenReveals`，检查评语有没有把“河心钟声的来源”当成已经揭晓的事实。
+Check `forbiddenReveals` in the [scene contract](examples/harbor/control/contracts/CH-0001.json). Did the reviewer assume the story had already revealed the source of the bell in the middle of the river?
 
-也可以下载[四稿试读页](benchmarks/read.html)（点 **Download raw file**），在浏览器中切换版本，先选最想追读的一稿，再展开页尾看写法。四篇来自一份旧稿和三次定向练习，篇幅有别。
+You can also download the [four-draft reading page](benchmarks/read.html) with **Download raw file**. Switch between drafts in a browser. Choose the one you'd most like to keep reading before expanding the notes at the bottom. The four pieces come from an earlier draft and three focused exercises. Their lengths differ.
 
-## 选档位，别给每章同样的预算
+## Choose the effort each chapter needs
 
-| 模式 | 实际写什么 | 适合 |
-|---|---|---|
-| Fast | 一份整稿，做首读和事实检查 | 过渡章、已有清楚写法的日常场景 |
-| Pro · 默认 | 同一处关键场面试写两种演法，胜出的一版写全章，再检查最弱处 | 常规连载 |
-| Master | 三份完整候选，匿名初读，多视角审查，最后只保留一个正式工作稿 | 开篇、转折、卷末高潮 |
+| Mode | What gets written | When to use it |
+| --- | --- | --- |
+| Fast | One full draft with a first read and a fact check | Transitions and everyday scenes when you already know the approach |
+| Pro · Default | Two versions of one key scene, a complete chapter built around the stronger version, then a review of its weakest point | Regular installments |
+| Master | Three full candidates, an anonymous first read and a review from several perspectives, ending with one official working draft | Openings, turning points and volume finales |
 
-新书可用 `-Profile general`（通用）、`progression`（成长、经营、竞技）、`mystery`（悬疑）、`relationship`（关系）。档位不影响审批要求。没有参考样本也做原创声音复读，不要求模仿其他作者。
+For new books, choose `-Profile general`, `progression` (growth, business or competition), `mystery` or `relationship`. Every mode uses the same approval requirements. Even without reference samples, the review checks the story's own voice. You don't need to imitate another writer.
 
-## 哪个技能负责什么
+## Which Skill to use
 
-| 入口 | 用在什么时候 | 交付 |
-|---|---|---|
-| [novel-bible](skills/novel-bible/SKILL.md) | 开书、改设定、排细纲 | 硬设定、滚动规划、场景契约 |
-| [novel-chapter-pipeline](skills/novel-chapter-pipeline/SKILL.md) | 完整写章、续写、恢复、批量或导出 | 阶段记录、版本绑定、本地发布稿 |
-| [novel-generator](skills/novel-generator/SKILL.md) | 只想要草稿或重写场景 | 候选正文、交接说明 |
-| [novel-review-optimizer](skills/novel-review-optimizer/SKILL.md) | 审核逻辑、人物选择和前后承接 | 事实锁或具体返工建议 |
-| [novel-style-transfer](skills/novel-style-transfer/SKILL.md) | 有已分类且可使用的文风样本 | 不改变情节事实的表达修订 |
-| [novel-final-review](skills/novel-final-review/SKILL.md) | 结构已定，只修文字 | 终审稿、修改摘要和遗留问题 |
+| Skill | When to use it | Output |
+| --- | --- | --- |
+| [novel-bible](skills/novel-bible/SKILL.md) | Start a book, change the setting or plan chapters | Fixed story rules, a rolling outline and scene contracts |
+| [novel-chapter-pipeline](skills/novel-chapter-pipeline/SKILL.md) | Write, continue or resume chapters, work in batches or export | Stage records, approvals tied to versions and local publication copies |
+| [novel-generator](skills/novel-generator/SKILL.md) | Draft or rewrite a scene | Candidate prose and handoff notes |
+| [novel-review-optimizer](skills/novel-review-optimizer/SKILL.md) | Review logic, character choices and continuity | A record of established facts or specific revision requests |
+| [novel-style-transfer](skills/novel-style-transfer/SKILL.md) | Work with approved and categorized style samples | Prose revisions that preserve plot facts |
+| [novel-final-review](skills/novel-final-review/SKILL.md) | Polish the wording once the structure is settled | Final text, a change summary and outstanding issues |
 
-## 从草稿到导出
+## From draft to export
 
-```text
-场景契约 → 候选稿 → 剧情审核与事实锁 → 可选文风修订 → 文字终审
-                ↑ 发现剧情问题时退回                 ↓
-      本地发布稿 ← 核对版本与阶段状态 ← 同步已发生事实 ← 三道脚本检查
-```
+1. Start with a scene contract, draft candidates, review the plot and record the facts established in this chapter.
+2. Optionally revise the style, then do a final prose review. If a plot problem comes up, return to the draft.
+3. Run three scripted checks, sync established facts, verify the version and stage records, then export the approved copy locally.
 
-- **规划和事实分开。** 场景契约写计划，事实锁记下本章已经发生的事。不能把后文计划当成角色已知的信息。
-- **审核和版本绑定。** 正文、硬设定或契约的原始字节变化后，不能沿用旧审批。换行符和编码变化也会影响 SHA-256。
-- **文学判断留给人和 Agent。** 统计预警不能证明一章不好读。通过脚本也不代表因果成立。角色动机、阅读体验和事实锁仍需实读。
-- **导出仅限本地。** 目标必须匹配项目配置，已有同名发布稿默认不覆盖。工具不提供自动连载、云端同步或备份服务。
+- **Separate plans from events.** The contract records what you plan to write. The fact record captures what has happened. A future plot point cannot become something a character already knows.
+- **Tie approval to a version.** Changes to the raw bytes of the prose, fixed rules or scene contract invalidate earlier approvals. Encoding and line endings also affect SHA-256.
+- **Leave literary judgment to readers and agents.** A statistical warning tells you little about readability on its own. Passing scripted checks cannot establish cause and effect. Read for motivation, the reader's experience and consistency with established facts.
+- **Export locally.** The destination must match the project configuration. Existing publication copies are protected by default. The tools provide no automatic posting, cloud sync or backup service.
 
-[命令与排错](docs/workflow.md) · [六技能协同契约](skills/novel-chapter-pipeline/references/collaboration-contract.md) · [章节记录模板](skills/novel-chapter-pipeline/references/workflow-artifacts.md) · [设定变更与迁移](skills/novel-bible/references/project-control.md)
+[Commands and troubleshooting](docs/workflow.md) · [How the six Skills coordinate](skills/novel-chapter-pipeline/references/collaboration-contract.md) · [Chapter record templates](skills/novel-chapter-pipeline/references/workflow-artifacts.md) · [Story bible changes and migration](skills/novel-bible/references/project-control.md)
 
-## 本地检查与导出
+## Local checks and export
 
-PowerShell 脚本只做本地检查和导出，无需第三方模块或 API 密钥，不调用模型，也不会把书稿发到网文平台。试写和审稿由你使用的助手完成。
+The PowerShell scripts perform local checks and export only. They require no third-party modules or API keys and never call a model or send a manuscript to a publishing platform. Your assistant handles drafting and review.
 
-在仓库根目录运行以下命令，可用临时项目检查字数、章节审计和逐行检查，并确认通过三项检查的未审核稿仍会被拒绝导出。去掉 `-SmokeOnly` 可运行完整回归测试。
+Run this from the repository root to test length checks, chapter audits and line-by-line checks on a temporary project. It also confirms that an unapproved draft stays blocked from export even after passing all three checks. Omit `-SmokeOnly` for the full regression suite.
 
 ```powershell
 pwsh -NoProfile -File ./tools/test.ps1 -SmokeOnly
 ```
 
-## 怎么评估成稿
+## Evaluating the writing
 
-从 [2.0 使用与旧书升级](docs/v2.md) 开始，或直接看[实测报告](benchmarks/study-2.0.md)。同题独立创作的 12 组稿件中，初版 Pro 有 9 组在两种展示顺序下都获模型评读者选择，3 组意见分歧。没有真人投票。报告列出这轮发现的缺陷、修订和新题复测，详见[匿名评读方法](benchmarks/README.md)。
+Start with [using 2.0 and upgrading an existing book](docs/v2.md) or read the [study report](benchmarks/study-2.0.md). Across 12 sets of independently written drafts on matched prompts, model readers chose the original Pro version in both presentation orders for 9 sets. The other 3 produced split decisions. There were no human votes. The report covers issues uncovered, revisions and retests on new prompts. See the [anonymous reading method](benchmarks/README.md).
 
-[连载评测指南](benchmarks/serial.md)提供三步命令，从扫描整卷、冻结连续选段到核对读者的原句证据。分开看追读、选择、声音、兑现和连续性。自审、模型评语和真人票各自统计。[连读与新题实测](benchmarks/study-2.0.1.md)还保留了改后仍有分歧的地方。
+The [serial fiction evaluation guide](benchmarks/serial.md) has three steps for scanning a volume, freezing consecutive excerpts and checking the readers' quoted evidence. It examines willingness to keep reading, choices, voice, payoff and continuity separately. Self-review, model feedback and human votes have separate tallies. The [consecutive reading and new-prompt study](benchmarks/study-2.0.1.md) records where readers still disagreed after revision.
